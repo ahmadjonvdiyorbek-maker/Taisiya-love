@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Heart Animation</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .heart-text {
+            position: absolute;
+            color: #ff0000;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            font-size: 14px;
+            white-space: nowrap;
+            text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000;
+            pointer-events: none;
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+
+<script>
+    const totalElements = 60; // Количество надписей на контуре
+    const words = "I love you";
+    const elements = [];
+
+    // Создаем элементы текста
+    for (let i = 0; i < totalElements; i++) {
+        const span = document.createElement('span');
+        span.className = 'heart-text';
+        span.innerText = words;
+        document.body.appendChild(span);
+        elements.push(span);
+    }
+
+    let t = 0;
+
+    function animate() {
+        const centerX = window.innerWidth / 2;
+        const centerY = window.innerHeight / 2;
+
+        elements.forEach((el, i) => {
+            // Рассчитываем позицию для каждого элемента с небольшим смещением (i * 0.12)
+            // Это создает эффект "догоняющего" хвоста
+            let angle = t + i * 0.12; 
+
+            // Математическая формула сердца
+            let x = 160 * Math.pow(Math.sin(angle), 3);
+            let y = -(130 * Math.cos(angle) - 50 * Math.cos(2 * angle) - 20 * Math.cos(3 * angle) - 10 * Math.cos(4 * angle));
+
+            el.style.left = centerX + x + "px";
+            el.style.top = centerY + y + "px";
+
+            // Создаем эффект переливания (плавное появление и исчезновение)
+            let opacity = Math.sin(t * 0.5 + i * 0.1);
+            el.style.opacity = opacity > 0 ? opacity : 0;
+        });
+
+        // Скорость анимации (0.01 - очень медленно и плавно)
+        t += 0.015; 
+        requestAnimationFrame(animate);
+    }
+
+    animate();
+</script>
+</body>
+</html>
